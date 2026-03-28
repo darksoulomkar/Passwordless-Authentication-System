@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G. H. Raisoni College of Engineering - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@latest"></script>
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+        }
+
+        .sidebar {
+            background: linear-gradient(180deg, #1e3a8a 0%, #1e40af 100%);
+            min-height: 100vh;
+        }
+
+        .sidebar-link {
+            padding: 12px 20px;
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-left-color: #3b82f6;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-card.success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        .stat-card.warning {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        }
+
+        .stat-card.danger {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+
+        .header-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            color: white;
+        }
+
+        .pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-warning {
+            background: #fed7aa;
+            color: #92400e;
+        }
+
+        .badge-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body>
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <div class="sidebar w-64">
+            <div class="p-6 border-b border-blue-700/30">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-blue-300 rounded-full flex items-center justify-center text-blue-900 font-bold">
+                        GR
+                    </div>
+                    <div>
+                        <h1 class="text-white font-bold text-sm">G. H. Raisoni</h1>
+                        <p class="text-blue-200 text-xs">Engineering College</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="mt-6">
+                <div class="sidebar-link active" data-page="dashboard">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-3m2-2l6.553-6.553a1 1 0 011.414 0l6.553 6.553M3 12l2 3m2 2l6.553 6.553a1 1 0 001.414 0l6.553-6.553M3 12h18"></path>
+                        </svg>
+                        Dashboard
+                    </div>
+                </div>
+
+                <div class="sidebar-link" data-page="courses">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C6.5 6.253 2 10.998 2 17.5S6.5 28 12 28s10-4.745 10-10.5S17.5 6.253 12 6.253z"></path>
+                        </svg>
+                        Courses
+                    </div>
+                </div>
+
+                <div class="sidebar-link" data-page="students">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 12H9m6 0a6 6 0 11-12 0 6 6 0 0112 0z"></path>
+                        </svg>
+                        Students
+                    </div>
+                </div>
+
+                <div class="sidebar-link" data-page="attendance">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        Attendance
+                    </div>
+                </div>
+
+                <div class="sidebar-link" data-page="announcements">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                        </svg>
+                        Announcements
+                    </div>
+                </div>
+
+                <hr class="border-blue-700/20 my-4">
+
+                <div class="sidebar-link" data-page="settings">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        Settings
+                    </div>
+                </div>
+
+                <div class="sidebar-link" data-page="logout" style="color: rgba(239, 68, 68, 0.8);">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                        </svg>
+                        Logout
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 overflow-auto">
+            <!-- Header -->
+            <div class="header-gradient px-8 py-6 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-3xl font-bold">G. H. Raisoni College of Engineering</h1>
+                        <p class="text-blue-200">Welcome to your Academic Dashboard</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="flex items-center gap-3 bg-blue-500/20 px-4 py-2 rounded-lg">
+                            <div class="w-8 h-8 bg-blue-300 rounded-full flex items-center justify-center text-blue-900 font-bold text-sm" id="user-avatar">U</div>
+                            <div>
+                                <p class="text-white font-semibold text-sm" id="user-name">User</p>
+                                <p class="text-blue-200 text-xs">Student</p>
+                            </div>
+                        </div>
+                        <div class="relative">
+                            <input type="text" placeholder="Search..." class="bg-blue-500/20 text-white placeholder-blue-300 rounded-lg px-4 py-2 w-64 focus:outline-none focus:ring-2 focus:ring-blue-300">
+                        </div>
+                        <button class="bg-blue-500/20 hover:bg-blue-500/30 text-white rounded-full w-10 h-10 flex items-center justify-center transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page Content -->
+            <div class="p-8" id="page-content">
+                <!-- Dashboard Page -->
+                <div id="dashboard-page" class="space-y-8">
+                    <!-- Stats Row -->
+                    <div class="grid grid-cols-4 gap-6">
+                        <div class="stat-card">
+                            <div class="text-4xl font-bold">2,450</div>
+                            <div class="text-blue-100 mt-2">Total Students</div>
+                        </div>
+                        <div class="stat-card success">
+                            <div class="text-4xl font-bold">87%</div>
+                            <div class="text-green-100 mt-2">Avg. Attendance</div>
+                        </div>
+                        <div class="stat-card warning">
+                            <div class="text-4xl font-bold">45</div>
+                            <div class="text-amber-100 mt-2">Active Courses</div>
+                        </div>
+                        <div class="stat-card danger">
+                            <div class="text-4xl font-bold">12</div>
+                            <div class="text-red-100 mt-2">Pending Events</div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Announcements -->
+                    <div class="card p-6">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-6">Recent Announcements</h2>
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4 p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
+                                <div class="flex-shrink-0">
+                                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-gray-900">Semester Exams Starting</h3>
+                                    <p class="text-sm text-gray-600 mt-1">Final semester exams will commence from March 15, 2026. Please check your examination schedule.</p>
+                                    <span class="badge badge-success mt-2">Today</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4 p-4 bg-green-50 rounded-lg border-l-4 border-green-500">
+                                <div class="flex-shrink-0">
+                                    <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-gray-900">Placements Announced</h3>
+                                    <p class="text-sm text-gray-600 mt-1">Final year students are invited to register for the placement drive. Registration closes on March 10, 2026.</p>
+                                    <span class="badge badge-warning mt-2">2 Days</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4 p-4 bg-purple-50 rounded-lg border-l-4 border-purple-500">
+                                <div class="flex-shrink-0">
+                                    <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-gray-900">Workshop on AI & ML</h3>
+                                    <p class="text-sm text-gray-600 mt-1">Free workshop on Artificial Intelligence and Machine Learning on March 8, 2026 at Auditorium.</p>
+                                    <span class="badge badge-success mt-2">Upcoming</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Courses & Attendance -->
+                    <div class="grid grid-cols-2 gap-6">
+                        <!-- Current Courses -->
+                        <div class="card p-6">
+                            <h2 class="text-xl font-bold text-gray-900 mb-6">Current Courses</h2>
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <div>
+                                        <h3 class="font-semibold text-gray-900">Data Structures</h3>
+                                        <p class="text-xs text-gray-600">Dr. Priya Sharma</p>
+                                    </div>
+                                    <span class="badge badge-success">Enrolled</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <div>
+                                        <h3 class="font-semibold text-gray-900">Web Development</h3>
+                                        <p class="text-xs text-gray-600">Prof. Rajesh Kumar</p>
+                                    </div>
+                                    <span class="badge badge-success">Enrolled</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <div>
+                                        <h3 class="font-semibold text-gray-900">Database Systems</h3>
+                                        <p class="text-xs text-gray-600">Dr. Anjali Singh</p>
+                                    </div>
+                                    <span class="badge badge-success">Enrolled</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <div>
+                                        <h3 class="font-semibold text-gray-900">Cloud Computing</h3>
+                                        <p class="text-xs text-gray-600">Prof. Vikram Patel</p>
+                                    </div>
+                                    <span class="badge badge-success">Enrolled</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Attendance Status -->
+                        <div class="card p-6">
+                            <h2 class="text-xl font-bold text-gray-900 mb-6">Attendance Overview</h2>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="text-sm font-medium text-gray-700">Data Structures</span>
+                                        <span class="text-sm font-bold text-green-600">92%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-green-500 h-2 rounded-full" style="width: 92%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="text-sm font-medium text-gray-700">Web Development</span>
+                                        <span class="text-sm font-bold text-green-600">88%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-green-500 h-2 rounded-full" style="width: 88%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="text-sm font-medium text-gray-700">Database Systems</span>
+                                        <span class="text-sm font-bold text-amber-500">79%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-amber-500 h-2 rounded-full" style="width: 79%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="text-sm font-medium text-gray-700">Cloud Computing</span>
+                                        <span class="text-sm font-bold text-red-500">65%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-red-500 h-2 rounded-full" style="width: 65%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Upcoming Events -->
+                    <div class="card p-6">
+                        <h2 class="text-xl font-bold text-gray-900 mb-6">Upcoming Events</h2>
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="p-4 border border-gray-200 rounded-lg">
+                                <div class="text-2xl font-bold text-blue-600">15</div>
+                                <div class="text-sm text-gray-600">Mar</div>
+                                <h3 class="font-semibold text-gray-900 mt-2">Semester Exams</h3>
+                                <p class="text-xs text-gray-500 mt-1">Engineering Building</p>
+                            </div>
+                            <div class="p-4 border border-gray-200 rounded-lg">
+                                <div class="text-2xl font-bold text-green-600">08</div>
+                                <div class="text-sm text-gray-600">Mar</div>
+                                <h3 class="font-semibold text-gray-900 mt-2">AI & ML Workshop</h3>
+                                <p class="text-xs text-gray-500 mt-1">Auditorium</p>
+                            </div>
+                            <div class="p-4 border border-gray-200 rounded-lg">
+                                <div class="text-2xl font-bold text-purple-600">25</div>
+                                <div class="text-sm text-gray-600">Mar</div>
+                                <h3 class="font-semibold text-gray-900 mt-2">Tech Fest 2026</h3>
+                                <p class="text-xs text-gray-500 mt-1">Entire Campus</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Courses Page (Placeholder) -->
+                <div id="courses-page" class="hidden">
+                    <div class="card p-6">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-6">All Courses</h2>
+                        <p class="text-gray-600">Courses page placeholder with department-wise course listings.</p>
+                    </div>
+                </div>
+
+                <!-- Students Page (Placeholder) -->
+                <div id="students-page" class="hidden">
+                    <div class="card p-6">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-6">Student Directory</h2>
+                        <p class="text-gray-600">Student directory with search and filter options.</p>
+                    </div>
+                </div>
+
+                <!-- Attendance Page (Placeholder) -->
+                <div id="attendance-page" class="hidden">
+                    <div class="card p-6">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-6">Attendance Management</h2>
+                        <p class="text-gray-600">Comprehensive attendance tracking and reports.</p>
+                    </div>
+                </div>
+
+                <!-- Announcements Page (Placeholder) -->
+                <div id="announcements-page" class="hidden">
+                    <div class="card p-6">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-6">All Announcements</h2>
+                        <p class="text-gray-600">Important announcements and notifications.</p>
+                    </div>
+                </div>
+
+                <!-- Settings Page (Placeholder) -->
+                <div id="settings-page" class="hidden">
+                    <div class="card p-6">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-6">Settings</h2>
+                        <p class="text-gray-600">Account settings and preferences.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Pendrive monitoring interval
+        let pendriveMonitorInterval = null;
+
+        // Check if user is logged in
+        window.addEventListener('DOMContentLoaded', () => {
+            const username = localStorage.getItem('username');
+            const sessionToken = localStorage.getItem('sessionToken');
+
+            if (!username || !sessionToken) {
+                // Redirect to login if not authenticated
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Display username
+            const userNameElement = document.getElementById('user-name');
+            const userAvatarElement = document.getElementById('user-avatar');
+            
+            if (userNameElement) {
+                userNameElement.textContent = username;
+            }
+            
+            if (userAvatarElement) {
+                const initials = username.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+                userAvatarElement.textContent = initials;
+            }
+
+            // Start monitoring pendrive - CHECK EVERY 500MS FOR INSTANT DETECTION
+            startPendriveMonitoring(sessionToken);
+        });
+
+        function startPendriveMonitoring(sessionToken) {
+            // Check pendrive every 500ms for INSTANT disconnection detection
+            pendriveMonitorInterval = setInterval(async () => {
+                try {
+                    const response = await fetch(
+                        `http://localhost:8000/api/v1/auth/session/check-pendrive?session_token=${sessionToken}`,
+                        { method: 'POST' }
+                    );
+                    const result = await response.json();
+
+                    // If pendrive missing or session invalid - INSTANTLY LOGOUT
+                    if (!result.is_connected || !result.session_valid) {
+                        stopPendriveMonitoring();
+                        // Force immediate logout
+                        localStorage.removeItem('sessionToken');
+                        localStorage.removeItem('username');
+                        window.location.href = 'index.html';
+                        return;
+                    }
+                } catch (e) {
+                    // Network error or invalid response - also logout for security
+                    console.log('Pendrive monitoring error:', e);
+                    // Don't logout on network error - let it retry
+                }
+            }, 500); // 500ms for instant detection
+        }
+
+        function stopPendriveMonitoring() {
+            if (pendriveMonitorInterval) {
+                clearInterval(pendriveMonitorInterval);
+                pendriveMonitorInterval = null;
+            }
+        }
+
+        // Stop monitoring when page unloads
+        window.addEventListener('beforeunload', () => {
+            stopPendriveMonitoring();
+        });
+
+        // Navigation
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const page = link.dataset.page;
+                
+                if (page === 'logout') {
+                    logout();
+                    return;
+                }
+
+                // Update active state
+                document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+
+                // Hide all pages
+                document.querySelectorAll('[id$="-page"]').forEach(p => p.classList.add('hidden'));
+
+                // Show selected page
+                const pageElement = document.getElementById(page + '-page');
+                if (pageElement) {
+                    pageElement.classList.remove('hidden');
+                }
+            });
+        });
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                // Clear session and redirect
+                localStorage.removeItem('sessionToken');
+                localStorage.removeItem('username');
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>
